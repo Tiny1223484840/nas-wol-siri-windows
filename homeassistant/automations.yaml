@@ -1,0 +1,22 @@
+- id: "thinkpad_e14_cancel_refresh"
+  alias: "ThinkPad E14 取消关机状态同步"
+  description: "Windows 点击取消关机时强制产生 off->on 状态事件，立即同步 Apple 家庭"
+  mode: single
+  triggers:
+    - trigger: webhook
+      webhook_id: "<WEBHOOK_ID>"
+      allowed_methods:
+        - POST
+      local_only: true
+  conditions: []
+  actions:
+    - action: python_script.set_switch_state
+      data:
+        entity_id: switch.thinkpad_e14
+        state: "off"
+    - delay:
+        milliseconds: 300
+    - action: python_script.set_switch_state
+      data:
+        entity_id: switch.thinkpad_e14
+        state: "on"

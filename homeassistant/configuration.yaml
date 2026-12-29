@@ -1,0 +1,16 @@
+shell_command:
+  thinkpad_e14_shutdown: >-
+    sh -c 'cp /config/.ssh/ha_wol_ed25519 /tmp/ha_wol_ed25519 && chmod 600 /tmp/ha_wol_ed25519 && ssh -i /tmp/ha_wol_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o BatchMode=yes -o ConnectTimeout=5 <WINDOWS_USERNAME>@<PC_IP> "shutdown.exe /s /t 5"'
+
+wake_on_lan:
+
+python_script:
+
+switch:
+  - platform: wake_on_lan
+    name: "ThinkPad E14"
+    mac: "<PC_MAC>"
+    host: "<PC_IP>"
+    broadcast_address: "<SUBNET_BROADCAST>"
+    turn_off:
+      action: shell_command.thinkpad_e14_shutdown

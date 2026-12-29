@@ -1,0 +1,6 @@
+# 防止误提交真实私钥与备份文件
+ha_wol_ed25519
+*.key
+*.pem
+*.bak
+.DS_Store
